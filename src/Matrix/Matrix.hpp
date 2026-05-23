@@ -14,7 +14,7 @@ concept Matrixable = requires(Container container, T value, size_t index){
 };
 
 template<typename T>
-concept arithmetical = std::integral<T>;
+concept arithmetical = std::integral<T> || std::floating_point<T>;
 template<arithmetical T, template<typename> class Container>
 requires Matrixable<Container<T>, T>
 
@@ -31,7 +31,7 @@ class SquareMatrix{
         T operator[](size_t index){
             return proxyContainer_.get(row_ * size_ + index);
         }
-    }
+    };
 
 
     Container<T>* mContainer_;
@@ -41,10 +41,23 @@ class SquareMatrix{
 
     SquareMatrix(size_t size);
     SquareMatrix(const std::initializer_list<T>& matrixInit);
-    SquareMatrix(const SquareMatrix<T, Container<T>>& other);
+    SquareMatrix(const SquareMatrix& other);
+
+    T get(size_t row, size_t column);
+    void set(T value, size_t row, size_t column);
+
+    T determinant() const;
+    size_t rank() const;
+
+    SquareMatrix<T> inverseMatrix();
+
+
+
+
+    
     MatrixProxy operator[](size_t index){
-            return MatrixProxy(index, size, *this));
+            return MatrixProxy(index, size, *mContainer_));
         }
 
 
-}
+};

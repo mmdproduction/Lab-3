@@ -10,7 +10,7 @@ concept Queueable = requires(Container container, T value, size_t index){
     {container.end()};
     {container.getLength()} -> std::convertible_to<size_t>;
     {container.append(value)};
-    {container.popFirst()};
+    {container.popAt(index)};
 
 };
 
@@ -26,7 +26,7 @@ class Queue{
 
     Queue();
     Queue(const std::initializer_list<T>& queueInit);
-    Queue(const Queue<T, Container<T>>& other);
+    Queue(const Queue& other);
     Queue(const Container<T>& container);
 
 
