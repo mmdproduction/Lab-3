@@ -4,7 +4,7 @@
 
 
 template<typename Container, typename T>
-Queueable = requires(Container container, T value, size_t index){
+concept Queueable = requires(Container container, T value, size_t index){
     {container.getLast()} -> std::common_reference_with<T>;
     {container.begin()};
     {container.end()};
@@ -41,7 +41,7 @@ class Queue{
     auto map(std::function<U(const T&)> mapper);
     auto where(std::function<bool(const T&)> filter);
 
-    template<typename U, typename F>    
+    template<typename U, typename F>
     auto reduce(F&& reducer, U initial) const;
 
     auto concat(Queue<T, Container<T>>& other);
