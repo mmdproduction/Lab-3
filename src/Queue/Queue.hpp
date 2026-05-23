@@ -52,3 +52,5 @@ class Queue{
     auto end();
     
 }
+
+include"Queue.tpp"
