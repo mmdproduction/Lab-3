@@ -53,3 +53,9 @@ class InvalidArgument : public Exception{
     explicit InvalidArgument( const std::source_location& loc = std::source_location::current())
         : Exception(loc.function_name(), loc.file_name(), loc.line(), "Недопустимый аргумент!"){}
 };
+
+class InvalidMatrixSize : public Exception{
+    public:
+    explicit InvalidMatrixSize( const std::source_location& loc = std::source_location::current())
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Недопустимый размер матрицы!"){}
+};
