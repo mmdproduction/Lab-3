@@ -54,6 +54,12 @@ class InvalidArgument : public Exception{
         : Exception(loc.function_name(), loc.file_name(), loc.line(), "Недопустимый аргумент!"){}
 };
 
+class EmptySequence : public Exception{
+    public:
+    explicit EmptySequence( const std::source_location& loc = std::source_location::current())
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Пустая последовательность!"){}
+};
+
 class InvalidMatrixSize : public Exception{
     public:
     explicit InvalidMatrixSize( const std::source_location& loc = std::source_location::current())

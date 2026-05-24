@@ -5,7 +5,7 @@
 
 template<typename Container, typename T>
 concept Stackable = requires(Container container, T value, size_t index){
-    {container.getLast()} -> std::common_reference_with<T>;
+    { container.getLast() } -> std::convertible_to<T>;
     {container.begin()};
     {container.end()};
     {container.getLength()} -> std::convertible_to<size_t>;
@@ -16,6 +16,7 @@ concept Stackable = requires(Container container, T value, size_t index){
 
 template<typename T, template<typename> class Container>
 requires Stackable<Container<T>, T>
+
 class Stack{
     private:
     Container<T>* container_;
@@ -33,10 +34,14 @@ class Stack{
     void push(T value);
     void pop();
 
-    auto top() const;
+    T top() const;
     auto size() const;
     bool isEmpty() const;
 
     auto begin();
     auto end();
-}
+
+
+};
+
+#include"Stack.tpp"
