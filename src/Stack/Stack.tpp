@@ -1,9 +1,18 @@
 template<typename T, template<typename> class Container>
+Stack<T, Container<T>>::Stack(): container_(new Container()){}
 
 template<typename T, template<typename> class Container>
+Stack<T, Container<T>>::Stack(const std::initializer_list<T>& stackInit): container_(new Container(stackInit)){
 
+}
 template<typename T, template<typename> class Container>
-
+Stack<T, Container<T>>::Stack(const Stack& other){
+    container_ = new Container(other.container_);
+}
+template<typename T, template<typename> class Container>
+Stack<T, Container<T>>::Stack(const Container<T>& container): container_(new Container(container)){
+    
+}
 
 
 template<typename T, template<typename> class Container>
@@ -28,7 +37,7 @@ void Stack<T, Container<T>>::push(T value){
 }
 template<typename T, template<typename> class Container>
 void Stack<T, Container<T>>::pop(){
-    container_->popAt(0);
+    container_->popAt(container_->getLength() - 1);
 }
 
 

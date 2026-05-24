@@ -5,7 +5,7 @@
 
 template<typename Container, typename T>
 concept Stackable = requires(Container container, T value, size_t index){
-    {container.getFirst()} -> std::common_reference_with<T>;
+    {container.getLast()} -> std::common_reference_with<T>;
     {container.begin()};
     {container.end()};
     {container.getLength()} -> std::convertible_to<size_t>;
