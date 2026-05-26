@@ -49,6 +49,13 @@ void Stack<T, Container>::pop(){
     container_->popAt(container_->getLength() - 1);
 }
 
+template<typename T, template<typename> class Container>
+requires Stackable<Container<T>, T>
+void Stack<T, Container>::clear(){
+    delete container_;
+    container_ = new Container<T>();
+}
+
 
 template<typename T, template<typename> class Container>
 requires Stackable<Container<T>, T>

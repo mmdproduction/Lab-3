@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.16)
 project(Lab_3 CXX)
 set(CMAKE_CXX_STANDARD 20)
 
+set(CMAKE_BUILD_TYPE Debug)
+
 set(SRC 
     ${CMAKE_CURRENT_SOURCE_DIR}/src/)
 
@@ -82,27 +84,48 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 )
 
 
+
 target_include_directories(${PROJECT_NAME} PUBLIC
  ${HEADER_DIR}
 
  )
 
-enable_testing()
-
-
-add_executable(test_3
-    ${TEST_SOURCE_FILES}
+add_executable(main
+    ${GUI}main.cpp
+    #${TEST_SOURCE_FILES}
 )
 
-target_link_libraries(test_3 PRIVATE 
-    ${PROJECT_NAME} 
-    gtest_main
+target_link_libraries(main PRIVATE
+    ${PROJECT_NAME}
+    Lab_2
+    OpenGUI
 )
 
-
-target_include_directories(test_3 PRIVATE ${HEADER_DIR})
-
-include(GoogleTest)
-gtest_discover_tests(test_3
-TIMEOUT 60
+target_include_directories(main PUBLIC
+    ${GUI}
+    ${GUI}View/
+    ${GUI}Controller/
+    ${GUI}Model/
+    ${PROJECT_NAME}
 )
+
+#enable_testing()
+
+
+#add_executable(test_3
+#    ${TEST_SOURCE_FILES}
+#)
+#
+#target_link_libraries(test_3 PRIVATE 
+#    ${PROJECT_NAME} 
+#    gtest_main
+#)
+#
+#
+#target_include_directories(test_3 PRIVATE ${HEADER_DIR})
+#
+#include(GoogleTest)
+#gtest_discover_tests(test_3
+#)
+
+target_compile_options(main PRIVATE -g3 -O0)

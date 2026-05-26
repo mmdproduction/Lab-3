@@ -8,6 +8,9 @@
 #include"TestView.hpp"
 #include"TestModel.hpp"
 #include"TestController.hpp"
+#include"HanoiView.hpp"
+#include"HanoiModel.hpp"
+#include"HanoiController.hpp"
 #include<iostream>
 
 
@@ -40,25 +43,29 @@ int main(){
     events.setScrollCallback(window.getWindow());
 
 
-    TestModel testModel;
-    TestController testCtrl(testModel);
-    TestView testView(testModel, 0, 0, window.getWidth(), window.getHeight() - 40);
+    // TestModel testModel;
+    // TestController testCtrl(testModel);
+    // TestView testView(testModel, 0, 0, window.getWidth(), window.getHeight() - 40);
 
+    HanoiModel hanoiModel;
+    HanoiController hanoiCtrl(hanoiModel);
+    HanoiView hanoiView(hanoiModel, 0, 0, window.getWidth(), window.getHeight() - 40);
 
+    hanoiCtrl.bind(hanoiView);
 
-    testModel.onTestFinished = [&](const TestResultData& data) {
-    std::string text = std::string(data.passed ? "[OK]   " : "[FAIL] ") + data.name;
-    testView.addResult(text, data.passed);
-    };
-    testView.onRunAll = [&]{ testView.clearList(); testCtrl.onRunAll(); };
-    testView.onClear  = [&]{ testCtrl.onClear(testView);};
+    // testModel.onTestFinished = [&](const TestResultData& data) {
+    // std::string text = std::string(data.passed ? "[OK]   " : "[FAIL] ") + data.name;
+    // testView.addResult(text, data.passed);
+    // };
+    // testView.onRunAll = [&]{ testView.clearList(); testCtrl.onRunAll(); };
+    // testView.onClear  = [&]{ testCtrl.onClear(testView);};
 
 
     float lastTime = glfwGetTime();
     while(!window.isWindowShouldClose()){
 
         events.update();
-        testView.onEvent(events);
+        hanoiView.onEvent(events);
         
         double now = glfwGetTime();
         float dt = now - lastTime;
@@ -66,11 +73,12 @@ int main(){
 
         glClear(GL_COLOR_BUFFER_BIT);
 
-        testView.draw(render, textRender);
+        hanoiView.draw(render, textRender);
         
         window.swapBuffers();
-        testCtrl.update(testView);
-        testView.update(dt);
+        hanoiCtrl.update(dt, hanoiView);
+        hanoiView.update(dt);
+        
 
         
     }

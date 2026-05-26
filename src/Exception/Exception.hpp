@@ -9,7 +9,7 @@ class Exception : public std::exception {
     protected:
     std::string message;
     public:
-    explicit Exception(const char* func_name,  const char* file_name, uint32_t line, const std::string& msg = "Неизвестная ошибка"): message(std::format("{} Функция: {} Файл: {}:{}", msg, func_name, file_name, line )){}
+    explicit Exception(const char* func_name,  const char* file_name, uint32_t line, const std::string& msg = "РќРµРёР·РІРµСЃС‚РЅР°СЏ РѕС€РёР±РєР°"): message(std::format("{} Р¤СѓРЅРєС†РёСЏ: {} Р¤Р°Р№Р»: {}:{}", msg, func_name, file_name, line )){}
     const char* what() const noexcept override {
         return message.c_str();
     }
@@ -20,48 +20,48 @@ class IndexOutOfRange : public Exception{
     public:
     explicit IndexOutOfRange(int index, int size, const std::source_location& loc = std::source_location::current())
         : Exception(loc.function_name(), loc.file_name(), loc.line(), 
-        std::format("Выход за границы! Индекс: {}, Размер: {}", index, size)){}
+        std::format("Р’С‹С…РѕРґ Р·Р° РіСЂР°РЅРёС†С‹! РРЅРґРµРєСЃ: {}, Р Р°Р·РјРµСЂ: {}", index, size)){}
 
         explicit IndexOutOfRange(int index,  const std::source_location& loc = std::source_location::current())
-        : Exception(loc.function_name(), loc.file_name(), loc.line(), std::format("Выход за границы! Индекс: {}",
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), std::format("Р’С‹С…РѕРґ Р·Р° РіСЂР°РЅРёС†С‹! РРЅРґРµРєСЃ: {}",
         index)){}
 
         explicit IndexOutOfRange( const std::source_location& loc = std::source_location::current())
-        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Неверный индекс!"){}
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), "РќРµРІРµСЂРЅС‹Р№ РёРЅРґРµРєСЃ!"){}
 };
 
 class InvalidPointer : public Exception{
     public:
     explicit InvalidPointer( const std::source_location& loc = std::source_location::current())
-        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Ошибка: указатель не действителен!"){}
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), "РћС€РёР±РєР°: СѓРєР°Р·Р°С‚РµР»СЊ РЅРµ РґРµР№СЃС‚РІРёС‚РµР»РµРЅ!"){}
 };
 
 class ReadOnlyError : public Exception{
     public:
     explicit ReadOnlyError( const std::source_location& loc = std::source_location::current())
-        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Данные только для чтения!"){}
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Р”Р°РЅРЅС‹Рµ С‚РѕР»СЊРєРѕ РґР»СЏ С‡С‚РµРЅРёСЏ!"){}
 };
 
 class InvalidEnumerator : public Exception{
     public:
     explicit InvalidEnumerator( const std::source_location& loc = std::source_location::current())
-        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Недопустимый элемент перечисления!"){}
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), "РќРµРґРѕРїСѓСЃС‚РёРјС‹Р№ СЌР»РµРјРµРЅС‚ РїРµСЂРµС‡РёСЃР»РµРЅРёСЏ!"){}
 };
 
 class InvalidArgument : public Exception{
     public:
     explicit InvalidArgument( const std::source_location& loc = std::source_location::current())
-        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Недопустимый аргумент!"){}
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), "РќРµРґРѕРїСѓСЃС‚РёРјС‹Р№ Р°СЂРіСѓРјРµРЅС‚!"){}
 };
 
 class EmptySequence : public Exception{
     public:
     explicit EmptySequence( const std::source_location& loc = std::source_location::current())
-        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Пустая последовательность!"){}
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), "РџСѓСЃС‚Р°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ!"){}
 };
 
 class InvalidMatrixSize : public Exception{
     public:
     explicit InvalidMatrixSize( const std::source_location& loc = std::source_location::current())
-        : Exception(loc.function_name(), loc.file_name(), loc.line(), "Недопустимый размер матрицы!"){}
+        : Exception(loc.function_name(), loc.file_name(), loc.line(), "РќРµРґРѕРїСѓСЃС‚РёРјС‹Р№ СЂР°Р·РјРµСЂ РјР°С‚СЂРёС†С‹!"){}
 };

@@ -33,6 +33,7 @@ class Stack{
 
     void push(T value);
     void pop();
+    void clear();
 
     T top() const;
     auto size() const;

@@ -3,22 +3,26 @@
 #include "Sequence.hpp"
 #include <atomic>
 #include <mutex>
+#include <vector>
 
 
 struct PegSnapshot {
-    ArraySequence<int> pegs[3];
+    std::vector<int> pegs[3];
 };
 
 
 struct HanoiModel {
     Hanoi<ArraySequence> hanoi;
 
-    int diskCount = 3;
+    int diskCount   = 3;
     std::atomic<bool> solved{false};
     int currentStep = 0;
 
-    ArraySequence<PegSnapshot> snapshots;
+    bool  autoPlaying   = false;
+    float autoSpeed     = 1.0f;  
+    float autoTimer     = 0.0f;   
 
+    std::vector<PegSnapshot> snapshots;
     std::mutex mutex;
 
     void buildSnapshots() {
@@ -26,36 +30,27 @@ struct HanoiModel {
 
         int n = diskCount;
 
-       
         PegSnapshot initial;
         for (int d = n - 1; d >= 0; --d)
-            initial.pegs[0].append(d);
-        snapshots.append(initial);
+            initial.pegs[0].push_back(d);
+        snapshots.push_back(std::move(initial));
 
-        
         const auto& hist = hanoi.history();
         for (size_t i = 0; i < hist.getLength(); ++i) {
             const Move& mv = hist.get(i);
-
-
-            const PegSnapshot& prev = snapshots.get(i);
-            PegSnapshot next;
-            for (int p = 0; p < 3; ++p)
-                for (size_t d = 0; d < prev.pegs[p].getLength(); ++d)
-                    next.pegs[p].append(prev.pegs[p].get(d));
-
-           
-            int srcLen = static_cast<int>(next.pegs[mv.from].getLength());
-            int disk   = next.pegs[mv.from].get(srcLen - 1);
-            next.pegs[mv.from].popAt(srcLen - 1);
-            next.pegs[mv.to].append(disk);
-
-            snapshots.append(next);
+            PegSnapshot next = snapshots[i];
+            int disk = next.pegs[mv.from].back();
+            next.pegs[mv.from].pop_back();
+            next.pegs[mv.to].push_back(disk);
+            snapshots.push_back(std::move(next));
         }
     }
 
-
     const PegSnapshot& currentSnapshot() const {
-        return snapshots.get(currentStep);
+        return snapshots[currentStep];
+    }
+
+    int totalSteps() const {
+        return static_cast<int>(hanoi.history().getLength());
     }
 };
